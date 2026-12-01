@@ -29,8 +29,11 @@
       "teacherSchedule": "Сабақ кестесі",
       "teacherDashboard": "Оқытушы панелі",
       "sectionDetails": "Секция туралы ақпарат",
+      "messages": "Хабарлар",
+      "materials": "Материалдар",
       "notFoundTitle": "Бет табылмады",
-      "news": "Жаңалықтар"
+      "news": "Жаңалықтар",
+      "attendance": "Қатысу"
     },
     "notFound": {
       "heading": "404: Бет табылмады",
@@ -80,6 +83,13 @@
         "student": "Студент",
         "teacher": "Оқытушы",
         "admin": "Әкімші"
+      }
+    },
+    "attendance": {
+      "status": {
+        "PRESENT": "Қатысты",
+        "LATE": "Кешікті",
+        "ABSENT": "Қатыспады"
       }
     }
   },
@@ -618,6 +628,46 @@
       "deleteConfirmDescription": "Жаңалық пен оның тіркемесі біржола жойылады.",
       "save": "Сақтау",
       "editDialogTitle": "Жаңалықты өңдеу"
+    },
+    "manageMaterials": {
+      "fields": {
+        "section": "Курс секциясы",
+        "chooseSection": "Секцияны таңдаңыз",
+        "category": "Санат",
+        "title": "Атауы",
+        "description": "Сипаттама",
+        "descriptionHint": "Бұл файл туралы студенттерге арналған қосымша ескертпе.",
+        "file": "Файл"
+      },
+      "upload": "Жүктеу",
+      "dialogTitle": "Материал жүктеу",
+      "toast": {
+        "uploaded": "Материал жүктелді.",
+        "deleted": "Материал жойылды."
+      },
+      "delete": "Жою",
+      "deleteConfirmTitle": "«{title}» жойылсын ба?",
+      "deleteConfirmDescription": "Файл секцияның барлық студенттері үшін толығымен жойылады."
+    },
+    "takeAttendance": {
+      "save": "Қатысуды сақтау",
+      "saving": "Сақталуда…",
+      "toast": {
+        "saved": "Қатысу сақталды."
+      },
+      "errors": {
+        "future": "Сабақ басталмай тұрып қатысуды белгілеуге болмайды."
+      },
+      "empty": "Бұл сабаққа ешкім тіркелмеген.",
+      "progress": "{total} ішінен {marked} белгіленді",
+      "markRestPresent": "Қалғандары қатысты",
+      "caption": "Қатысу",
+      "columns": {
+        "id": "ID",
+        "student": "Студент",
+        "status": "Күйі"
+      },
+      "statusAriaLabel": "{name} қатысуы"
     }
   },
   "widgets": {
@@ -653,8 +703,11 @@
         "rooms": "Бөлмелер",
         "registrations": "Тіркеулер",
         "staff": "Қызметкерлер",
+        "messages": "Хабарлар",
+        "materials": "Материалдар",
         "supportChat": "Қолдау көрсету чаты",
-        "news": "Жаңалықтар"
+        "news": "Жаңалықтар",
+        "attendance": "Қатысу"
       }
     },
     "courseCatalog": {
@@ -969,6 +1022,48 @@
       "sessionExpired": "Сеанс аяқталды. Қайта кіріңіз.",
       "serviceUnavailable": "Университет қызметі қазіргі уақытта қолжетімсіз. Сәл кейінірек қайталап көріңіз."
     },
+    "messages": {
+      "title": "Хабарлар",
+      "description": "Оқытушылармен, студенттермен және қолдау қызметімен жеке хат алмасу.",
+      "supportLabel": "Қолдау қызметі",
+      "empty": {
+        "noConversations": {
+          "title": "Әзірге хат алмасу жоқ",
+          "description": "Мұнда оқытушыларыңызбен немесе студенттеріңізбен хат алмасулар көрсетіледі."
+        },
+        "noMessages": "Әзірге хабар жоқ. Алғашқы хабарды жазыңыз!"
+      },
+      "attachFile": "Файл немесе сурет тіркеу",
+      "removeAttachment": "Тіркемені өшіру",
+      "composerPlaceholder": "Хабар жазыңыз…",
+      "send": "Жіберу",
+      "errors": {
+        "unsupportedFileType": "JPEG, PNG, WebP, GIF суретін немесе PDF тіркеңіз.",
+        "fileTooLarge": "Тіркеме өлшемі 15 МБ-тан аспауы керек.",
+        "notEligible": "Бұл пайдаланушы сіздің оқытушыңыз немесе студентіңіз емес."
+      }
+    },
+    "materials": {
+      "title": "Материалдар",
+      "description": "Курстарыңызға арналған силлабустар, үй тапсырмалары және практикалық материалдар.",
+      "upload": "Материал жүктеу",
+      "uploadedBy": "Жүктеген: {name}",
+      "filters": {
+        "allCategories": "Барлық санаттар",
+        "allCourses": "Барлық курстар"
+      },
+      "categories": {
+        "syllabus": "Силлабус",
+        "homework": "Үй тапсырмасы",
+        "practice": "Практика",
+        "other": "Басқа"
+      },
+      "empty": {
+        "title": "Материалдар әзірге жоқ",
+        "description": "Мұнда оқытушыларыңыз бөлісетін файлдар көрсетіледі.",
+        "noMatches": "Таңдалған сүзгілерге сәйкес материалдар жоқ."
+      }
+    },
     "myCourses": {
       "title": "Менің пәндерім",
       "description": "Семестрлер бойынша тіркеулеріңіз."
@@ -1143,6 +1238,27 @@
       "hasAttachment": "Тіркеме бар",
       "attachment": "Тіркеме",
       "edit": "Өңдеу"
+    },
+    "attendance": {
+      "teacher": {
+        "title": "Қатысу",
+        "description": "Күн мен сабақты таңдап, әр тіркелген студентті белгілеңіз.",
+        "date": "Күні",
+        "noClasses": "Бұл күні сізде сабақ жоқ.",
+        "classesLabel": "Сабақтар",
+        "section": "{number} секция",
+        "marked": "Белгіленді {marked} / {total}",
+        "sheetLabel": "Қатысу тізімі",
+        "pickClass": "Студенттер тізімін ашу үшін сабақты таңдаңыз."
+      },
+      "student": {
+        "title": "Қатысу",
+        "description": "Әр курс бойынша қатысуыңыз; кешігу қатысу ретінде есептеледі.",
+        "empty": "Әзірге курстар жоқ",
+        "rateLabel": "Қатысу пайызы",
+        "warning": "Қатысу {min}%-дан төмен.",
+        "history": "Тарих ({count})"
+      }
     }
   }
 }
