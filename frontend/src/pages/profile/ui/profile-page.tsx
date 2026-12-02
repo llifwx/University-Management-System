@@ -92,6 +92,7 @@ function PersonalInformationCard({ student }: { student: Student }) {
 
 function AcademicRecordCard({ student }: { student: Student }) {
   const t = useTranslations("pages.profile");
+  const tUser = useTranslations("entities.user");
   return (
     <Card className="shadow-sm">
       <CardHeader>
@@ -100,7 +101,7 @@ function AcademicRecordCard({ student }: { student: Student }) {
       </CardHeader>
       <CardContent className="grid gap-4 sm:grid-cols-2">
         <ReadOnlyField id="student_id" label={t("academic.studentId")} value={student.student_number} />
-        <ReadOnlyField id="role" label={t("academic.role")} value={roleLabels(t)["STUDENT"]} />
+        <ReadOnlyField id="role" label={t("academic.role")} value={roleLabels(tUser)["STUDENT"]} />
         <ReadOnlyField id="program" label={t("academic.program")} value={student.program ?? t("notSet")} />
         <ReadOnlyField id="year_level" label={t("academic.yearLevel")} value={student.year_level} />
         <ReadOnlyField id="admission_year" label={t("academic.admissionYear")} value={student.admission_year ?? t("notSet")} />
@@ -139,6 +140,7 @@ function StudentProfile() {
 
 export function ProfilePage() {
   const t = useTranslations("pages.profile");
+  const tUser = useTranslations("entities.user");
   const user = useSessionUser();
   return (
     <>
@@ -152,7 +154,7 @@ export function ProfilePage() {
               t={t}
               rows={[
                 [t("fields.fullName"), user.full_name ?? t("notSet")],
-                [t("fields.role"), roleLabels(t)[user.role]],
+                [t("fields.role"), roleLabels(tUser)[user.role]],
                 [t("fields.title"), user.title ?? t("notSet")],
                 [t("fields.department"), user.department ?? t("notSet")],
                 [t("fields.email"), user.email],

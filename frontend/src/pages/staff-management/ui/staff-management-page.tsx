@@ -13,6 +13,7 @@ import { EmptyState, QueryState } from "@/shared/ui/states";
 
 export function StaffManagementPage() {
   const t = useTranslations("pages.staffManagement");
+  const tUser = useTranslations("entities.user");
   const me = useSessionUser();
   const users = useQuery(userQueries.list());
   const columns: Column<User>[] = [
@@ -26,12 +27,12 @@ export function StaffManagementPage() {
       ),
     },
     { header: t("columns.email"), cell: (user) => <span className="break-all">{user.email}</span> },
-    { header: t("columns.role"), cell: (user) => roleLabels(t)[user.role] },
+    { header: t("columns.role"), cell: (user) => roleLabels(tUser)[user.role] },
     { header: t("columns.active"), cell: (user) => <StaffActiveSwitch user={user} disabled={user.id === me.id} /> },
     {
       header: t("columns.actions"),
       cell: (user) => (
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1 max-md:justify-end">
           <EditStaffProfileDialog
             user={user}
             trigger={

@@ -1,5 +1,5 @@
 import os
-from datetime import date, time
+from datetime import date, time, timedelta
 from types import SimpleNamespace
 
 import httpx
@@ -101,8 +101,10 @@ async def data(db_factory):
         semesters = [
             Semester(
                 name=f"Semester {i}",
-                start_date=date(2026 + i, 1, 1),
-                end_date=date(2026 + i, 6, 1),
+                # Relative to today: semester 0 is running, semester 1 starts later. Fixed calendar
+                # dates would silently turn into "ended" semesters as time passes.
+                start_date=date.today() + timedelta(days=[-30, 180][i]),
+                end_date=date.today() + timedelta(days=[150, 330][i]),
                 is_active=True,
             )
             for i in range(2)

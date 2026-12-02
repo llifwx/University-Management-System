@@ -10,7 +10,11 @@ The executable seeding script lives in `backend/scripts/seed.py` (invoking `back
 
 ## How to Run
 ```bash
+# Docker (same command as the main README: the virtualenv in the image)
 docker compose exec backend .venv/bin/python -m scripts.seed
+
+# Local, from backend/
+uv run python -m scripts.seed
 ```
 
 ## Demo Credentials Policy (Demo Only)

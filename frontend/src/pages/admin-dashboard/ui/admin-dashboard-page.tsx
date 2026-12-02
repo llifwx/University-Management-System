@@ -31,20 +31,22 @@ function ChartCard({ title, rows, unit, children }: { title: string; rows: Chart
         {children}
         {/* The same numbers for screen readers, which cannot read the SVG. */}
         {rows && (
-          <table className="sr-only">
-            <caption>{title}</caption>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.label}>
-                  <th scope="row">{row.label}</th>
-                  <td>
-                    {row.value}
-                    {unit}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="sr-only">
+            <table>
+              <caption>{title}</caption>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td>
+                      {row.value}
+                      {unit}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </CardContent>
     </Card>
