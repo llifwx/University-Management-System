@@ -8,6 +8,10 @@ from app.modules.attendance import service
 from app.modules.attendance.schemas import (
     AttendanceInput,
     AttendanceSheet,
+    CheckInCode,
+    CheckInInput,
+    CheckInOpen,
+    CheckInResult,
     ClassOut,
     StudentAttendance,
 )
@@ -36,6 +40,27 @@ async def save_attendance(
     payload: list[AttendanceInput] = Body(min_length=1, max_length=500),
 ):
     return await service.save(user, meeting_id, day, payload)
+
+
+@router.post("/attendance/classes/{meeting_id}/check-in", response_model=CheckInCode)
+async def open_check_in(meeting_id: int, user: Teacher, day: ClassDate, payload: CheckInOpen):
+    return await service.open_check_in(user, meeting_id, day, payload.minutes)
+
+
+@router.get("/attendance/classes/{meeting_id}/check-in", response_model=CheckInCode | None)
+async def current_check_in(meeting_id: int, user: Teacher, day: ClassDate):
+    return await service.current_check_in(user, meeting_id, day)
+
+
+@router.delete("/attendance/classes/{meeting_id}/check-in")
+async def close_check_in(meeting_id: int, user: Teacher, day: ClassDate):
+    await service.close_check_in(user, meeting_id, day)
+    return {"message": "Check-in closed."}
+
+
+@router.post("/students/me/attendance/check-in", response_model=CheckInResult)
+async def check_in(user: StudentActor, payload: CheckInInput):
+    return await service.check_in(user, payload.code)
 
 
 @router.get("/students/me/attendance", response_model=StudentAttendance)

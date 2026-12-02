@@ -80,7 +80,10 @@ export function AttendanceSheet({ meetingId, date, editable }: { meetingId: numb
                     <TableRow key={row.registration_id}>
                       <TableCell className="text-muted-foreground tabular-nums">{index + 1}</TableCell>
                       <TableCell className="tabular-nums">{row.student_number}</TableCell>
-                      <TableCell className="font-medium">{row.full_name}</TableCell>
+                      <TableCell className="font-medium">
+                        {row.full_name}
+                        {row.source === "SELF" && <span className="text-muted-foreground ml-2 text-xs font-normal">{t("selfMarked")}</span>}
+                      </TableCell>
                       <TableCell>
                         <div role="radiogroup" aria-label={t("statusAriaLabel", { name: row.full_name })} className="inline-flex gap-1">
                           {ATTENDANCE_STATUSES.map((status) => (
