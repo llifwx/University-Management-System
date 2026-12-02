@@ -1,5 +1,46 @@
 # University Management System
 
+| | |
+|---|---|
+| Lecture time | TODO (e.g. Mon 17:00–19:00) |
+| Group | TODO number and name |
+| Team | TODO |
+| Project | University Management System |
+
+| Student ID | GitHub | Contribution |
+|---|---|---|
+| TODO | [@llifwx](https://github.com/llifwx) | Backend core (modular FastAPI, auth, registrations), Next.js frontend skeleton, CI/deploy, transcript & attestation, news, attendance + self check-in |
+| TODO | TODO (`aru`) | Student profiles, support chat, i18n (en/ru/kk), room scheduling, course materials, UI fixes |
+| TODO | [@m0nkrus1](https://github.com/m0nkrus1) | PostgreSQL backup/restore, verification and benchmarks (`ops/backup/`) |
+| TODO | [@Olzhas7-asg](https://github.com/Olzhas7-asg) | Tests (`Feature/tests`) |
+
+## What the system does
+
+A web system for running a university term for three roles. **Admins** manage semesters, courses,
+rooms, sections with weekly meetings, students, staff, registrations and news. **Students** search
+the catalog, register for sections (capacity and timetable conflicts are checked), see their weekly
+schedule, check in to classes, track attendance, see grades and download materials. **Teachers**
+see rosters, mark attendance or open a rotating-code check-in, enter grades, upload materials and
+message students.
+
+## Demo components
+
+| Component | Status | Where |
+|---|---|---|
+| 5+ functions | ✅ Works | Registration with conflict checks, weekly schedule, attendance + self check-in, grades/transcript, course materials, news, messaging, support chat |
+| Multi-language | ✅ Works | English, Russian, Kazakh — `frontend/messages/{en,ru,kk}.json`, language switcher on the login page |
+| Search | ✅ Works | Course catalog search (`frontend/src/entities/course/lib/search-courses.ts`), search on student, course and registration management pages |
+| Admin panel | ✅ Works | `/admin` routes (`frontend/app/(dashboard)/admin`) with dashboard and management pages (`frontend/src/pages/*-management`, `admin-dashboard`) |
+
+How to run: see [Quick start with Docker](#quick-start-with-docker) below, then load demo data
+with [seed/](seed/README.md). Project documents (aim, objectives, competitors, SWOT, use-case and
+ER diagrams) are in [docs/](docs/). AI usage is described in [AI_USAGE.md](AI_USAGE.md).
+
+**Repository layout note:** the source code is in `backend/` (FastAPI) and `frontend/` (Next.js)
+instead of one `src/` folder, because they are two separately built applications.
+
+---
+
 A BIS university project for course registration and recurring weekly timetables.
 The monorepo contains a FastAPI API and a Next.js frontend (see [frontend/README.md](frontend/README.md)).
 Python 3.12+, PostgreSQL 17, SQLAlchemy 2 async ORM/asyncpg, Alembic, Pydantic 2,
