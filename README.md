@@ -12,7 +12,7 @@
 | 24B032062 | [@llifwx](https://github.com/llifwx) | Backend core (modular FastAPI, auth, registrations), Next.js frontend skeleton, full production server setup (VM, Docker, Caddy HTTPS, domain, autodeploy from `deploy` branch — see `DEPLOY.md`), GitHub Actions CI, transcript & attestation, news, attendance + self check-in |
 | 24B031782 | [@suhpaek](https://github.com/suhpaek) | Student profiles, support chat, i18n (en/ru/kk), room scheduling, course materials, UI fixes |
 | TODO | [@m0nkrus1](https://github.com/m0nkrus1) | PostgreSQL backup/restore, verification and benchmarks (`ops/backup/`) |
-| 24B031949 | [@Olzhas7-asg](https://github.com/Olzhas7-asg) | Tests (`Feature/tests`) |
+| 24B031949 | [@Olzhas7-asg](https://github.com/Olzhas7-asg) | Tests (`Feature/tests`) , Fix / bug review |
 
 ## What the system does
 
