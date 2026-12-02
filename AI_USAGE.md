@@ -6,10 +6,24 @@ themselves. Changes are merged through pull requests checked by CI (`.github/wor
 ## @llifwx
 
 - **Tools:** Claude Code (CLI).
-- **Used for:** TODO — e.g. scaffolding modules (news, attendance, check-in), writing tests,
-  i18n strings, drafting `docs/` (aim, SWOT, ER/use-case diagrams from the SQLAlchemy models).
-- **Checked / changed:** TODO — e.g. reviewed every diff, ran `pytest` and the app locally,
-  rewrote X because Y, verified the ER diagram against `backend/app/modules/*/models.py`.
+- **Used for:** writing tests, i18n strings, drafting `docs/` (aim, SWOT, ER/use-case diagrams from the SQLAlchemy models).
+- **Checked / changed:**
+  - **README claim corrected.** The AI's first draft said the language switcher is "in the header".
+    I searched the code: `LocaleSwitcher` is rendered only in
+    `frontend/src/pages/login/ui/login-page.tsx`, so I changed the README to "on the login page".
+  - **Unverifiable statement removed.** The draft of this file said that every change was tested
+    manually in the browser and that no data was ever pasted into AI. We could not prove that for
+    the whole team, so I replaced it with a fact that can be checked: PRs are verified by CI
+    (`.github/workflows/ci.yml`).
+  - **ER diagram checked against the code.** Every table, foreign key and enum in
+    `docs/er-diagram.md` was compared with `backend/app/modules/*/models.py`. For example, the
+    `attendance.source` values `TEACHER | SELF` come from the `CheckConstraint` in
+    `attendance/models.py`, not from a guess.
+  - **Translations checked.** A script compared the keys in `frontend/messages/{en,ru,kk}.json`.
+    All three files have 876 keys and none are missing, so the "multi-language: works" status in
+    the README is backed by data.
+  - **Team table.** Contributions in the README were taken from `git log` (commit authors and PR
+    titles). They were not written from memory.
 
 ## TODO (`aru`)
 
