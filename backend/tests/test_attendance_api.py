@@ -95,7 +95,9 @@ async def test_student_checks_in_with_rotating_code(client, data, db_factory, he
         await client.post(check_in, headers=student, json={"code": "123456"})
     ).status_code == 404
     assert (await client.get(url, headers=teacher, params=params)).json() is None
-    opened = await client.post(url, headers=teacher, params=params, json={"minutes": 10})
+    opened = await client.post(
+        url, headers=teacher, params=params, json={"minutes": 30}
+    )  # Open past 10:20.
     assert opened.status_code == 200
     code = opened.json()["code"]
     assert (await client.get(url, headers=teacher, params=params)).json()["code"] == code
