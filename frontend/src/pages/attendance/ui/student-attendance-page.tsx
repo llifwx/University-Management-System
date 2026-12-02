@@ -39,7 +39,7 @@ function CourseCard({ course }: { course: CourseAttendance }) {
       <div className="bg-muted mt-3 h-2 overflow-hidden rounded-full" role="progressbar" aria-valuenow={rate ?? 0} aria-valuemin={0} aria-valuemax={100} aria-label={t("rateLabel")}>
         {rate !== null && <div className={cn("h-full", rateColor(rate))} style={{ width: `${rate}%` }} />}
       </div>
-      <dl className="mt-3 flex gap-4 text-sm">
+      <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         {ATTENDANCE_STATUSES.map((status) => (
           <div key={status} className="flex items-center gap-1.5">
             <span className={cn("size-2 rounded-full", DOT[status])} aria-hidden />

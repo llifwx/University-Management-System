@@ -189,6 +189,7 @@ export function MessagesPage({ wsUrl }: { wsUrl: string }) {
 
   return (
     <div className="-m-4 flex h-[calc(100dvh-3.5rem)] flex-col md:-m-6">
+      <h1 className="sr-only">{t("title")}</h1>
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <aside className="flex w-72 shrink-0 flex-col border-r">
           <div className="border-b">

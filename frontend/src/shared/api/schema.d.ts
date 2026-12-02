@@ -1598,6 +1598,17 @@ export interface components {
             /** Limit */
             limit: number;
         };
+        /** Page[RosterStudentOut] */
+        Page_RosterStudentOut_: {
+            /** Items */
+            items: components["schemas"]["RosterStudentOut"][];
+            /** Total */
+            total: number;
+            /** Offset */
+            offset: number;
+            /** Limit */
+            limit: number;
+        };
         /** Page[SectionOut] */
         Page_SectionOut_: {
             /** Items */
@@ -1737,6 +1748,28 @@ export interface components {
             capacity?: number | null;
             /** Is Active */
             is_active?: boolean | null;
+        };
+        /**
+         * RosterStudentOut
+         * @description What a teacher sees of an enrolled student: no contact details or personal records.
+         */
+        RosterStudentOut: {
+            /** Student Id */
+            student_id: number;
+            /** Student Number */
+            student_number: string;
+            /** Full Name */
+            full_name: string;
+            /** Last Name */
+            last_name: string;
+            /** First Name */
+            first_name: string;
+            /** Patronymic */
+            patronymic: string | null;
+            /** Program */
+            program: string | null;
+            /** Year Level */
+            year_level: number;
         };
         /** ScheduleEntry */
         ScheduleEntry: {
@@ -5610,7 +5643,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Page_StudentOut_"];
+                    "application/json": components["schemas"]["Page_RosterStudentOut_"];
                 };
             };
             /** @description Bad Request */

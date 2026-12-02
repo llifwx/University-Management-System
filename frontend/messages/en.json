@@ -150,7 +150,8 @@
     "INVALID_STATUS": "Use the enrollment action to enroll.",
     "NOT_ADMITTED": "Student has not been admitted to this section.",
     "NOT_ENROLLED": "Not enrolled in this section.",
-    "GRADING_CLOSED": "The semester has ended; ask an administrator to change grades."
+    "GRADING_CLOSED": "The semester has ended; ask an administrator to change grades.",
+    "CANCELLATION_CLOSED": "This course is graded or finished; ask an administrator to cancel it."
   },
   "features": {
     "authByEmail": {
