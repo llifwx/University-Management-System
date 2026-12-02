@@ -46,6 +46,19 @@ class SectionPatch(Input):
     meetings: list[MeetingInput] | None = Field(default=None, min_length=1, max_length=30)
 
 
+class RosterStudentOut(Output):
+    """What a teacher sees of an enrolled student: no contact details or personal records."""
+
+    student_id: int
+    student_number: str
+    full_name: str
+    last_name: str
+    first_name: str
+    patronymic: str | None
+    program: str | None
+    year_level: int
+
+
 class SectionOut(Output):
     section_id: int
     course_id: int

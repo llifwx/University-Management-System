@@ -10,8 +10,12 @@ from app.models import Course, CourseSection, Room, SectionMeeting, Semester, Us
 from app.modules.auth.schemas import UserOut
 from app.modules.registrations import repository as registration_repo
 from app.modules.sections import repository as section_repo
-from app.modules.sections.schemas import SectionCreate, SectionOut, SectionPatch
-from app.modules.students.schemas import StudentOut
+from app.modules.sections.schemas import (
+    RosterStudentOut,
+    SectionCreate,
+    SectionOut,
+    SectionPatch,
+)
 
 
 async def delete_section(identity: int) -> dict:
@@ -155,14 +159,16 @@ async def patch_section(identity: int, payload: SectionPatch) -> SectionOut:
     return await transact(operation)
 
 
-async def roster(actor: UserOut, section_id: int, offset: int, limit: int) -> Page[StudentOut]:
+async def roster(
+    actor: UserOut, section_id: int, offset: int, limit: int
+) -> Page[RosterStudentOut]:
     async def operation(db: AsyncSession):
         section = await repo.require(db, CourseSection, section_id)
         if actor.role == "TEACHER" and section.teacher_id != actor.id:
             raise AppError(403, "FORBIDDEN", "Section is assigned to another teacher.")
         rows, total = await section_repo.roster_page(db, section_id, offset, limit)
-        return Page[StudentOut](
-            items=[StudentOut.model_validate(s) for s in rows],
+        return Page[RosterStudentOut](
+            items=[RosterStudentOut.model_validate(s) for s in rows],
             total=total or 0,
             offset=offset,
             limit=limit,
