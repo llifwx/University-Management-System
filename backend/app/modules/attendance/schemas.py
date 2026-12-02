@@ -1,4 +1,4 @@
-from datetime import date, time
+from datetime import date, datetime, time
 from typing import Literal
 
 from pydantic import Field
@@ -6,6 +6,7 @@ from pydantic import Field
 from app.common.schemas import Input, Output
 
 Status = Literal["PRESENT", "LATE", "ABSENT"]
+Source = Literal["TEACHER", "SELF"]
 
 
 class ClassOut(Output):
@@ -29,6 +30,7 @@ class AttendanceRow(Output):
     student_number: str
     full_name: str
     status: Status | None
+    source: Source | None
 
 
 class AttendanceSheet(Output):
@@ -68,3 +70,27 @@ class SemesterAttendance(Output):
 
 class StudentAttendance(Output):
     semesters: list[SemesterAttendance]
+
+
+class CheckInOpen(Input):
+    minutes: int = Field(default=10, ge=1, le=30)
+
+
+class CheckInCode(Output):
+    """What the teacher projects: the current code and when it and the window expire."""
+
+    meeting_id: int
+    class_date: date
+    code: str
+    rotates_in: int  # seconds until the next code
+    closes_at: datetime
+
+
+class CheckInInput(Input):
+    code: str = Field(pattern=r"^\d{6}$")
+
+
+class CheckInResult(Output):
+    course_code: str
+    course_title: str
+    status: Status

@@ -151,7 +151,8 @@
     "NOT_ADMITTED": "Student has not been admitted to this section.",
     "NOT_ENROLLED": "Not enrolled in this section.",
     "GRADING_CLOSED": "The semester has ended; ask an administrator to change grades.",
-    "CANCELLATION_CLOSED": "This course is graded or finished; ask an administrator to cancel it."
+    "CANCELLATION_CLOSED": "This course is graded or finished; ask an administrator to cancel it.",
+    "CHECK_IN_NOT_TODAY": "Check-in can only be opened for today's class."
   },
   "features": {
     "authByEmail": {
@@ -668,7 +669,26 @@
         "student": "Student",
         "status": "Status"
       },
-      "statusAriaLabel": "Attendance of {name}"
+      "statusAriaLabel": "Attendance of {name}",
+      "selfMarked": "checked in",
+      "checkIn": {
+        "hint": "Students can mark themselves by typing a code you show in class.",
+        "open": "Open check-in (10 min)",
+        "codeLabel": "Check-in code",
+        "closesAt": "Open until {time}",
+        "extend": "+10 min",
+        "close": "Close"
+      }
+    },
+    "selfCheckIn": {
+      "label": "Code from the teacher",
+      "submit": "Check in",
+      "done": "{course}: {status}",
+      "errors": {
+        "notOpen": "None of your classes is taking check-ins right now.",
+        "invalid": "Wrong or expired code.",
+        "tooMany": "Too many wrong codes. Ask the teacher to mark you."
+      }
     }
   },
   "widgets": {

@@ -5,6 +5,7 @@ import { ClipboardCheck } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { ATTENDANCE_STATUSES, AttendanceStatus, CourseAttendance, attendanceQueries } from "@/entities/attendance";
+import { CheckInForm } from "@/features/self-check-in";
 import { formatTime } from "@/shared/lib/time";
 import { cn } from "@/shared/lib/utils";
 import { Card } from "@/shared/ui/card";
@@ -78,6 +79,7 @@ export function StudentAttendancePage() {
   return (
     <>
       <PageHeader title={t("title")} description={t("description")} />
+      <CheckInForm />
       <QueryState query={attendance}>
         {({ semesters }) =>
           semesters.length === 0 ? (

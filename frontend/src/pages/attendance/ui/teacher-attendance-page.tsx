@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { attendanceQueries } from "@/entities/attendance";
-import { AttendanceSheet } from "@/features/take-attendance";
+import { AttendanceSheet, CheckInPanel } from "@/features/take-attendance";
 import { formatTime } from "@/shared/lib/time";
 import { cn } from "@/shared/lib/utils";
 import { Input } from "@/shared/ui/input";
@@ -81,6 +81,7 @@ export function TeacherAttendancePage() {
               </ul>
               {meetingId !== null ? (
                 <section aria-label={t("sheetLabel")}>
+                  {date === today && <CheckInPanel key={`check-in-${meetingId}`} meetingId={meetingId} date={date} />}
                   <AttendanceSheet key={`${meetingId}-${date}`} meetingId={meetingId} date={date} editable={date <= today} />
                 </section>
               ) : (
