@@ -1,4 +1,4 @@
-import { Award, BookOpen, CalendarDays, CalendarRange, ClipboardCheck, ClipboardList, DoorOpen, FileText, FolderOpen, GraduationCap, HelpCircle, Layers, LayoutDashboard, LucideIcon, MessageCircle, Newspaper, Shield, User as UserIcon, Users } from "lucide-react";
+import { Award, BookOpen, CalendarDays, Calculator, CalendarRange, ClipboardCheck, ClipboardList, DoorOpen, FileText, FolderOpen, GraduationCap, HelpCircle, Layers, LayoutDashboard, LucideIcon, MessageCircle, Newspaper, Shield, User as UserIcon, Users } from "lucide-react";
 
 import type { Role } from "@/entities/user";
 
@@ -20,6 +20,7 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
     { labelKey: "attendance", href: "/attendance", icon: ClipboardCheck },
     { labelKey: "attestation", href: "/attestation", icon: Award },
     { labelKey: "transcript", href: "/transcript", icon: FileText },
+    { labelKey: "gpaCalculator", href: "/grade-calculator", icon: Calculator },
     MATERIALS,
     MESSAGES,
     NEWS,
