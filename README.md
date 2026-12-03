@@ -14,6 +14,7 @@
 | 24B031617 | [@m0nkrus1](https://github.com/m0nkrus1) | PostgreSQL backup/restore automation (`smart_backup.sh`, `restore.sh`), compression & clean-room rebuild benchmarks (`bench_z.sh`, `rebuild.sh` in `ops/backup/`), schema/seed verification (`seed/README.md`) |
 | 24B031949 | [@Olzhas7-asg](https://github.com/Olzhas7-asg) | Tests (`Feature/tests`) , Fix / bug review |
 | 24B031841 | [@qaisar077](https://github.com/qaisar077) |new mini feature, a GPA calculator, and wrote several backend tests for it.  |
+| 24B031773 | [@AzamatZhambayev](https://github.com/AzamatZhambayev) | Tests (database schema, extended backend, GPA calculator backend and frontend), pre-commit hook, GPA calculator integration (page fixes) |
 ## What the system does
 
 University Management System is a website where a university runs its semester. It is used by
