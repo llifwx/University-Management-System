@@ -11,7 +11,7 @@
 |---|---|---|
 | 24B032062 | [@llifwx](https://github.com/llifwx) | Backend core (modular FastAPI, auth, registrations), Next.js frontend skeleton, full production server setup (VM, Docker, Caddy HTTPS, domain, autodeploy from `deploy` branch — see `DEPLOY.md`), GitHub Actions CI, transcript & attestation, news, attendance + self check-in |
 | 24B031782 | [@suhpaek](https://github.com/suhpaek) | Student profiles, support chat, i18n (en/ru/kk), room scheduling, course materials, UI fixes |
-| TODO | [@m0nkrus1](https://github.com/m0nkrus1) | PostgreSQL backup/restore, verification and benchmarks (`ops/backup/`) |
+| 24B031617 | [@m0nkrus1](https://github.com/m0nkrus1) | PostgreSQL backup/restore automation (`smart_backup.sh`, `restore.sh`), compression & clean-room rebuild benchmarks (`bench_z.sh`, `rebuild.sh` in `ops/backup/`), schema/seed verification (`seed/README.md`) |
 | 24B031949 | [@Olzhas7-asg](https://github.com/Olzhas7-asg) | Tests (`Feature/tests`) , Fix / bug review |
 
 ## What the system does
@@ -92,7 +92,7 @@ API documentation (Swagger) is at <http://localhost:8000/docs>.
 | Backend | Python 3.12, FastAPI, SQLAlchemy 2 (async), Alembic, Argon2, JWT | [backend/README.md](backend/README.md) |
 | Database | PostgreSQL 17 | [ER diagram](docs/er-diagram.md) |
 | Deployment | Docker Compose, Caddy (HTTPS), GitHub Actions CI | [DEPLOY.md](DEPLOY.md) |
-| Backups | `pg_dump`/`pg_restore` scripts with verification | [ops/backup/](ops/backup/) |
+| Backups | `pg_dump`/`pg_restore` scripts, 1M-row compression & clean-room rebuild checks | [ops/backup/](ops/backup/) |
 
 The browser talks only to the Next.js server, which keeps login tokens in HttpOnly cookies and
 forwards requests to the FastAPI backend. The backend checks the user's role on every request.
