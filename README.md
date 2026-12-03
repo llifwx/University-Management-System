@@ -13,7 +13,7 @@
 | 24B031782 | [@suhpaek](https://github.com/suhpaek) | Student profiles, support chat, i18n (en/ru/kk), room scheduling, course materials, UI fixes |
 | TODO | [@m0nkrus1](https://github.com/m0nkrus1) | PostgreSQL backup/restore, verification and benchmarks (`ops/backup/`) |
 | 24B031949 | [@Olzhas7-asg](https://github.com/Olzhas7-asg) | Tests (`Feature/tests`) , Fix / bug review |
-
+| 24B031841 | [@qaisar077](https://github.com/qaisar077) |new mini feature, a GPA calculator, and wrote several backend tests for it.  |
 ## What the system does
 
 University Management System is a website where a university runs its semester. It is used by
