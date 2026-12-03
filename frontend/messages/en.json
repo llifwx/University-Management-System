@@ -714,6 +714,7 @@
         "schedule": "Schedule",
         "attestation": "Attestation",
         "transcript": "Transcript",
+        "gpaCalculator": "GPA calculator",
         "profile": "Profile",
         "teachingSchedule": "Teaching schedule",
         "overview": "Overview",
