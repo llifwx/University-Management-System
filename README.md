@@ -13,6 +13,8 @@
 | 24B031782 | [@suhpaek](https://github.com/suhpaek) | Student profiles, support chat, i18n (en/ru/kk), room scheduling, course materials, UI fixes |
 | TODO | [@m0nkrus1](https://github.com/m0nkrus1) | PostgreSQL backup/restore, verification and benchmarks (`ops/backup/`) |
 | 24B031949 | [@Olzhas7-asg](https://github.com/Olzhas7-asg) | Tests (`Feature/tests`) , Fix / bug review |
+| 24B031773 | [@AzamatZhambayev](https://github.com/AzamatZhambayev) |Tests (database schema, extended backend, GPA calculator backend and frontend), pre-commit hook|
+| 24B031841 | ["qaisar077](https://github.com/qaisar077) | new mini features,a GPA calculator function,wrong some several tests|
 
 ## What the system does
 
